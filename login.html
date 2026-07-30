@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - DACoders Enterprise Commerce Platform</title>
+  <meta name="description" content="Sign in to the DACoders Enterprise Commerce Platform client portal.">
+</head>
+<body>
+  <header role="banner">
+    <nav aria-label="Skip links">
+      <a href="#main-content">Skip to main content</a>
+    </nav>
+    <p>
+      <strong>DACoders</strong> &mdash; Enterprise Commerce &amp; Digital Engineering Platform
+    </p>
+  </header>
+
+  <main id="main-content" role="main">
+    <section aria-labelledby="login-title">
+      <h1 id="login-title">Sign in to your account</h1>
+      <p id="login-subtitle">Access your enterprise storefront management portal and engineering dashboards.</p>
+
+      <!-- Error Summary Container (accessible alert zone for server-side validation feedback) -->
+      <section role="alert" aria-labelledby="error-summary-title" aria-atomic="true" hidden>
+        <h2 id="error-summary-title">There is a problem with your submission</h2>
+        <ul>
+          <li><a href="#email">Enter a valid work email address</a></li>
+          <li><a href="#password">Enter your account password</a></li>
+        </ul>
+      </section>
+
+      <!-- Authentication Form (No CSS / No JavaScript) -->
+      <form method="POST" action="/auth/login" aria-labelledby="login-title" novalidate>
+        <!-- CSRF Protection Token -->
+        <input type="hidden" name="csrf_token" value="token_placeholder_value">
+
+        <!-- Login Credentials Fieldset -->
+        <fieldset>
+          <legend>Account Credentials</legend>
+
+          <!-- Email / Username Input -->
+          <div>
+            <label for="email">
+              Work Email Address
+              <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="username"
+              required
+              aria-required="true"
+              aria-describedby="email-hint email-error"
+              placeholder="name@company.com"
+            >
+            <p id="email-hint">Use the email address associated with your DACoders client organization.</p>
+            <p id="email-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Password Input -->
+          <div>
+            <label for="password">
+              Password
+              <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+              aria-describedby="password-hint password-error"
+            >
+            <p id="password-hint">Must be at least 12 characters as required by enterprise security standards.</p>
+            <p id="password-error" role="alert" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <!-- Session Persistence & Recovery Options -->
+        <fieldset>
+          <legend>Session Options</legend>
+
+          <div>
+            <input
+              type="checkbox"
+              id="remember-me"
+              name="remember_me"
+              value="yes"
+            >
+            <label for="remember-me">Remember this device for 30 days</label>
+          </div>
+
+          <div>
+            <a href="/auth/forgot-password" aria-label="Reset your password if you forgot it">Forgot password?</a>
+          </div>
+        </fieldset>
+
+        <!-- Primary Form Action -->
+        <div>
+          <button type="submit" name="action" value="signin">Sign In</button>
+        </div>
+      </form>
+
+      <!-- Single Sign-On (SSO) / OAuth Secondary Actions -->
+      <section aria-labelledby="sso-title">
+        <h2 id="sso-title">Or continue with Enterprise Single Sign-On (SSO)</h2>
+        <form method="POST" action="/auth/sso">
+          <input type="hidden" name="csrf_token" value="token_placeholder_value">
+          <fieldset>
+            <legend>Identity Providers</legend>
+            <ul>
+              <li>
+                <button type="submit" name="provider" value="google" aria-label="Sign in with Google Workspace SSO">
+                  Continue with Google Workspace
+                </button>
+              </li>
+              <li>
+                <button type="submit" name="provider" value="microsoft" aria-label="Sign in with Microsoft Entra ID SSO">
+                  Continue with Microsoft Entra ID
+                </button>
+              </li>
+              <li>
+                <button type="submit" name="provider" value="okta" aria-label="Sign in with Okta Enterprise SSO">
+                  Continue with Okta SSO
+                </button>
+              </li>
+            </ul>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- Account Registration Link -->
+      <section aria-labelledby="signup-title">
+        <h2 id="signup-title">New to DACoders?</h2>
+        <p>
+          Need portal access for an active commerce or digital engineering engagement?
+          <a href="/auth/register">Request an enterprise client account</a> or contact your DACoders Engagement Manager.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Page Footer -->
+  <footer role="contentinfo">
+    <hr>
+    <nav aria-label="Footer legal and support links">
+      <ul>
+        <li><a href="/legal/privacy">Privacy Policy</a></li>
+        <li><a href="/legal/terms">Terms of Service</a></li>
+        <li><a href="/legal/security">Enterprise Security &amp; Compliance</a></li>
+        <li><a href="/support">Client Desk Support</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 DACoders. All rights reserved. Build once. Reuse forever. Learn continuously. Improve relentlessly.</p>
+  </footer>
+</body>
+</html>
